@@ -4,14 +4,15 @@
 
 ## Файлы
 
-- `index.html` — отчёт одним файлом: стили, шрифты (base64), скрипты и SVG внутри; внешних ассетов нет, подключён только официальный `telegram-web-app.js`.
+- `index.html` — отчёт одним файлом: стили, шрифты (base64), скрипты и SVG внутри.
+- `telegram-web-app.js` — официальный SDK Telegram (скачан с `https://telegram.org/js/telegram-web-app.js`), лежит рядом: страница не зависит от доступности telegram.org.
 - `cover.png` — обложка 640×360 для `@BotFather`.
 - `.nojekyll` — чтобы GitHub Pages не трогал файлы.
 
 ## Что сделано для TMA
 
 - `<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">`
-- в `<head>` добавлен `<script src="https://telegram.org/js/telegram-web-app.js"></script>`
+- в `<head>` подключён `./telegram-web-app.js` (официальный SDK, локальная копия)
 - в конце `<body>`: `tg.ready()`, `tg.expand()`, `tg.disableVerticalSwipes()`, цвета `setHeaderColor('#07040f')` / `setBackgroundColor('#07040f')` (всё под проверкой `window.Telegram && window.Telegram.WebApp`, в обычном браузере не ломается)
 - высота секций: `100dvh` + `var(--tg-viewport-stable-height, 100dvh)`, фолбэк для `--u` без container queries — тоже через `100dvh`
 - все пути встроенные/относительные: страница работает и с корня домена, и из подпапки вида `user.github.io/repo/`
